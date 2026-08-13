@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis 15 Años | Invitación Especial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+      color: #e0e0e0;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffffff, 0 0 20px #e6e6e6;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.3); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    #surprise-screen {
+      text-align: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.8s ease;
+      padding: 20px;
+    }
+    .gift-box {
+      font-size: 80px;
+      margin-bottom: 20px;
+      display: inline-block;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1) rotate(3deg); }
+      100% { transform: scale(1); }
+    }
+    .gift-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: #c0c0c0;
+      text-transform: uppercase;
+    }
+    #invitation-screen {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      width: 90%;
+      max-width: 500px;
+      margin: 20px auto;
+      text-align: center;
+      z-index: 10;
+    }
+    .card {
+      background: rgba(15, 15, 15, 0.85);
+      border: 1px solid rgba(192, 192, 192, 0.3);
+      border-radius: 20px;
+      padding: 40px 25px;
+      box-shadow: 0 0 30px rgba(192, 192, 192, 0.15), inset 0 0 15px rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      color: #a6a6a6;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      background: linear-gradient(180deg, #ffffff 0%, #a6a6a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+      line-height: 1.1;
+    }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c0c0c0, transparent);
+      margin: 20px auto;
+    }
+    .info-container { margin: 25px 0; }
+    .info-item {
+      font-size: 1.1rem;
+      margin: 12px 0;
+      color: #e0e0e0;
+      letter-spacing: 1px;
+    }
+    .info-item span {
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.4);
+      padding-bottom: 2px;
+    }
+    .countdown-title {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: #8e8e8e;
+      text-transform: uppercase;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .time-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(192, 192, 192, 0.2);
+      border-radius: 8px;
+      padding: 10px;
+      min-width: 65px;
+    }
+    .time-box .number {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: block;
+    }
+    .time-box .label {
+      font-size: 0.65rem;
+      color: #a6a6a6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-whatsapp {
+      display: inline-block;
+      width: 100%;
+      padding: 15px 20px;
+      background: linear-gradient(135deg, #2b2b2b 0%, #111111 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      border-radius: 30px;
+      border: 1px solid #c0c0c0;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div id="surprise-screen" onclick="openInvitation()">
+    <div class="gift-box">🎁</div>
+    <div class="gift-text">Tienes una invitación especial<br><small style="font-size: 0.7rem; color: #888;">(Toca la caja para abrir)</small></div>
+  </div>
+
+  <div id="invitation-screen">
+    <div class="card">
+      <div class="subtitle">Te invito a festejar conmigo</div>
+      <div class="title">Mis 15 Años</div>
+      <div class="divider"></div>
+      <div class="info-container">
+        <div class="info-item">📅 Fecha: <span>28 de Agosto</span></div>
+        <div class="info-item">⏰ Hora: <span>17:00 hs</span></div>
+        <div class="info-item">📍 Lugar: <span>Los Troncos 1453</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="countdown-title">Faltan tan solo:</div>
+      <div class="timer">
+        <div class="time-box"><span class="number" id="days">00</span><span class="label">Días</span></div>
+        <div class="time-box"><span class="number" id="hours">00</span><span class="label">Hs</span></div>
+        <div class="time-box"><span class="number" id="minutes">00</span><span class="label">Min</span></div>
+        <div class="time-box"><span class="number" id="seconds">00</span><span class="label">Seg</span></div>
+      </div>
+      <a href="https://wa.me/5491151765543?text=Hola!%20Confirmo%20mi%20asistencia%20a%20tus%2015%20Años%20✨" target="_blank" class="btn-whatsapp">
+        Confirmar asistencia
+      </a>
+    </div>
+  </div>
+
+  <script>
+    for (let i = 0; i < 40; i++) {
+      let sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.top = Math.random() * 100 + 'vh';
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(sparkle);
+    }
+
+    function openInvitation() {
+      const surprise = document.getElementById('surprise-screen');
+      const invitation = document.getElementById('invitation-screen');
+      surprise.style.opacity = '0';
+      setTimeout(() => {
+        surprise.style.display = 'none';
+        invitation.style.display = 'block';
+        setTimeout(() => { invitation.style.opacity = '1'; }, 50);
+      }, 500);
+    }
+
+    const targetDate = new Date('August 28, 2026 17:00:00').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+        document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
